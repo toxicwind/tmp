@@ -1,7 +1,3 @@
-# tmp — the scratch pen
+# tmp
 
-ἔκτρωμα — the chippings from the work. Everything is auto-ignored; nothing
-here is precious. Archive-before-triage (sovereign/scratch-archive).
-
-## Products
-(empty — scratch)
+Pen manifest lives in [PEN.md](PEN.md).
