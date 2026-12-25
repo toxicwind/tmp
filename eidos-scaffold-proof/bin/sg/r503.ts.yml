@@ -1,0 +1,6 @@
+id: r503-no-process-cwd
+language: ts
+severity: warning
+message: "Do not read process.cwd() directly — the host resolves paths via ctx (eidos/hephaistos doctrine)."
+rule:
+  pattern: process.cwd()

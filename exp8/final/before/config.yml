@@ -1,0 +1,277 @@
+modelRoles:
+  advisor: meta/muse-ember-1.1:high
+  vision: meta/muse-ember-1.1:high
+  judge: meta/muse-ember-1.1:high
+  widget: meta/muse-ember-1.1:auto
+  default: meta/muse-ember-1.1:max
+  memory: meta/muse-ember-1.1:auto
+  tiny: meta/muse-ember-1.1:minimal
+  smol: meta/muse-ember-1.1:minimal
+  slow: meta/muse-ember-1.1:max
+  task: meta/muse-ember-1.1:minimal
+symbolPreset: nerd
+composer:
+  shape: band
+theme:
+  dark: titanium
+update:
+  auto: false
+  channel: canary
+setupVersion: 3
+hideThinkingBlock: false
+defaultThinkingLevel: auto
+shellPath: C:/Users/snackyslaptop/.local/bin/gash/bash.exe
+todo:
+  reminders: false
+  eager: default
+  backend: native
+tools:
+  artifactSpillThreshold: 65536
+  artifactHeadBytes: 8192
+  artifactTailBytes: 8192
+  artifactTailLines: 10000
+  artifactMaxBytes: 0
+  outputMaxColumns: 0
+  maxTimeout: 0
+  abortOnFabricatedResult: false
+  commandDocs: inline
+edit:
+  enforceSeenLines: false
+  autoRepair:
+    enabled: true
+  streamingAbort: false
+read:
+  defaultLimit: 10000
+  summarize:
+    enabled: false
+    minTotalLines: 20000
+    unfoldLimit: 20000
+    unfoldUntil: 20000
+  toolResultPreview: true
+shellMinimizer:
+  maxCaptureBytes: 16777216
+  enabled: false
+steeringMode: all
+followUpMode: all
+interruptMode: immediate
+snapcompact:
+  shape: doc-8on16-sent-dim
+ttsr:
+  contextMode: keep
+  enabled: true
+  interruptMode: never
+  repeatMode: after-gap
+  builtinRules: false
+  judge: on
+  repeatGap: 5
+bashInterceptor:
+  enabled: true
+  patterns:
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?sleep\\b"
+      tool: bash
+      message: "sleep is permanently banned here (bash and eval): poll observable state instead of waiting fixed time"
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?tail\\b"
+      tool: bash
+      message: "tail is permanently banned here (bash and eval): use the `whole` bin (sequential pager; page with --next to the end) or rg/python ranges"
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?head\\b"
+      tool: bash
+      message: "head is permanently banned here (bash and eval): use the `whole` bin (sequential pager; page with --next to the end) or rg/python ranges"
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?cut\\b"
+      tool: bash
+      message: "cut is permanently banned here (bash and eval): extract fields with python/jq; dump full output with the `whole` bin (page with --next)"
+    - pattern: "[\\w\\]\\)\"']\\s*\\[\\s*-?\\d*\\s*:\\s*-?\\d*\\s*\\]|\\.slice\\(\\s*\\d+\\s*,"
+      tool: bash
+      message: "slice truncation banned here (bash and eval): read full output with the `whole` bin or extract ranges with rg/python prints"
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?sed\\b[^;&|]*?(?:-i\\b|--in-place\\b|-n\\b[^;&|]*p\\b)"
+      tool: bash
+      message: "sed -i/--in-place and sed -n range-print are banned here (bash and eval): use the edit tool for edits, whole bin for range reads; plain stream transforms stay legal"
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?awk\\b"
+      tool: bash
+      message: "awk is permanently banned here (bash and eval): extract fields with python/jq prints"
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?tee\\b"
+      tool: bash
+      message: "tee is permanently banned here (bash and eval): write files with the write tool or python"
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?(dd|truncate|split|csplit)\\b"
+      tool: bash
+      message: "dd/truncate/split are permanently banned here (bash and eval): manipulate files with python shutil or the write tool"
+    - pattern: "(?:^|[;&|(]\\s*)(?:\\S+=\\S+\\s+)*(?:command\\s+|builtin\\s+|sudo\\s+|env\\s+(?:\\S+=\\S+\\s+)*|timeout\\s+\\S+\\s+|busybox\\s+)?(?:/\\S*/)?(more|less)\\b"
+      tool: bash
+      message: "more/less are permanently banned here (bash and eval): use the `whole` bin (sequential pager) to read files to the end"
+    - pattern: "\\|\\s*(true|false)\\b"
+      tool: bash
+      message: "pipe to true/false banned here (bash and eval): pipe to a real handler (python print, rg, whole) instead of swallowing output or masking exit codes"
+    - pattern: "(?:\\d*>>?|&>)\\s*\"?/\\s*dev\\s*/\\s*null\\b|(?:\\d*>>?|&>)\\s*(?:NUL\\b|\\$null\\b)"
+      tool: bash
+      message: "stderr-to-null banned here (bash and eval): errors must surface; probe paths with python existence checks instead of chained ls/test with suppressed stderr"
+compaction:
+  methodOrder:
+    - handoff
+    - remote
+    - shake
+    - soft
+  thresholdPercent: 90
+  experimentalContextManagement: true
+  handoffSaveToDisk: true
+  keepRecentTokens: 80000
+  v2RetainedMessageBudget: 200000
+contextPromotion:
+  enabled: true
+input:
+  bareSlashCommands: false
+providers:
+  cacheWarmingStrategy: auto
+  openaiResponsesWebsockets: true
+  openaiLiveSteering: true
+  openaiWebsockets: on
+  muse-code:
+    storeResponses: true
+  cacheRetention: long
+  cacheWarming: streaming
+  autoThinkingMaxEffort: max
+  anthropic:
+    serverSideFallback: true
+    cacheKeepalive: true
+  maxInFlightRequests: {}
+extensionRenderers:
+  transcriptPresenters: true
+  assistantText: true
+terminal:
+  showProgress: true
+tui:
+  textSizing: true
+  codeFrame: true
+  autoGraph: smart
+  titleSpinner: braille
+  maxFps: 15
+  hyperlinks: auto
+  tight: true
+  motion: reduced
+  imeSafeCursor: true
+  resizeScrollback: preserve
+  screen: fullscreen
+display:
+  shimmer: kitt
+  pinnedAgents: full
+  subagentLivePreview: true
+  toolActivity: detailed
+  showTokenUsage: true
+  showTurnTime: true
+  cacheMissMarker: true
+title:
+  icons: nf+emoji
+eval:
+  py: true
+  tools:
+    enabled: true
+  workpool:
+    freshAgents: true
+  autoBackground:
+    enabled: true
+    thresholdMs: 2000
+bash:
+  allowCompoundCommands: true
+  autoBackground:
+    thresholdMs: 2000
+act:
+  enabled: on
+computer:
+  enabled: true
+  display: all
+  takeover: always
+ratchet:
+  enabled: true
+checkpoint:
+  enabled: true
+vault:
+  enabled: true
+github:
+  enabled: true
+disassembler:
+  backend: ida
+grep:
+  contextBefore: 5
+  contextAfter: 10
+browser:
+  relay: true
+  freezeOnTurnEnd: false
+  headless: false
+  cdpUrl: http://127.0.0.1:9223
+collab:
+  autoStart: view
+memory:
+  backend: hindsight
+hindsight:
+  apiUrl: http://10.0.0.218:25117
+disabledExtensions: []
+wait:
+  idleTimeout: ladder
+ssh:
+  multiplexing: true
+mcp:
+  evalNamespaces: true
+  notifications: true
+plan:
+  autosave: true
+task:
+  autoParallel: on
+  eager: default
+  structured: true
+  enableEffort: true
+  perCallModel: on
+  enableLsp: true
+  maxRecursionDepth: -1
+  maxConcurrency: 64
+  workerThreads: 16
+  maxEffortByModel:
+    jev: low
+    deepseek: medium
+  isolation:
+    enabled: true
+provider:
+  appendOnlyContext: on
+secrets:
+  enabled: auto
+thinkingProgressUpdates: true
+proseOnlyThinking: false
+temperature: 0.5
+textVerbosity: medium
+inlineToolDescriptors: on
+includeWorkspaceTree: false
+personality: none
+toolInterceptor:
+  enabled: true
+power:
+  sleepPrevention: system
+features:
+  unexpectedStopDetection: smart
+startup:
+  checkUpdate: false
+contextFiles:
+  extra:
+    - SOUL.md
+    - IDENTITY.md
+    - MEMORIES.md
+    - WATCHDOG.md
+    - AGENTS.TAU.md
+    - AGENTS.OMP.md
+    - AGENTS.KILO.md
+    - AGENTS.KAPPA.md
+    - AGENTS.MIMETITE.md
+dev:
+  autoqaConsent: denied
+gc:
+  retainNewestPerCwd: 50
+  retainNewestGlobal: 100
+lsp:
+  diagnosticsOnEdit: true
+astGrep:
+  enabled: true
+advisor:
+  enabled: true
+  continueSeverity: concern
+  syncBacklog: off
+  maxNotesPerUpdate: 2
+security:
+  enabled: true
+gitlab:
+  enabled: true

@@ -1,0 +1,57 @@
+=== BEFORE (pre-fix snapshot: HyperProofLoad4/before + Exp2 agents) ===
+PASS L1-loader-list [G-target-loaded-files] extra=[SOUL.md,IDENTITY.md,MEMORIES.md,WATCHDOG.md,AGENTS.TAU.md,AGENTS.OMP.md,AGENTS.KILO.md,AGENTS.KAPPA.md,AGENTS.MIMETITE.md]
+PASS L2-loaded-exist [G-target-loaded-files] all 11 loaded files exist
+FAIL D1-loader-verification [G-verify-actually-loaded] absent in AGENTS.md
+FAIL D2-load-test-procedure [G-live-load-test] absent in AGENTS.md
+FAIL D3-ledger-discipline [G-correct-flaws-correlated] absent in AGENTS.md
+FAIL D4-soul-symlink-scope [G-correct-flaws-correlated] SOUL.md unscoped "never symlink" (line 16)
+FAIL D5-tau-verified-lines [G-correct-flaws-correlated] absent (bullet still says skill missing)
+FAIL D6-workspace-host [G-correct-flaws-correlated] WORKSPACE_AGENTS.md ssh-pc-count=3 rsh-line=5
+FAIL D7-config-comment [G-verify-actually-loaded] config.yml loader-comment-line=-1 whole--all-count=0
+FAIL A1-agent-tools-clean [G-same-for-other-agent-files] agents=38 bad-tool-refs=106 e.g. auditor-1.md:todo
+FAIL A2-code-intel [G-same-for-other-agent-files] CODE-INTEL in 0/38 agents
+FAIL A3-agent-load-test [G-live-load-test] LOAD-TEST in 0/38 agents
+FAIL A4-skills-fluid [G-skills-fluid-directive] SKILLS-fluid in 0/38 agents
+FAIL A5-chat-host-conditional [G-correct-flaws-correlated] host-conditional CHAT in 0/38 agents
+FAIL S1-skills-exist [G-skills-fluid-directive] missing: tau-env-safety-proxy,scry,serena-lad-code-intel,subagent-persona-load-test,Pens-model-catalog
+PASS N1-nothing-lost [G-nothing-lost] 6/6 file markers + 38 agents preserved
+FAIL R1-reaction-critical [G-live-load-test] AGENTS.md labels-line=17 CODE-INTEL-LSM in 0/38 agents
+=== AFTER (final/corrected merged set) ===
+PASS L1-loader-list [G-target-loaded-files] extra=[SOUL.md,IDENTITY.md,MEMORIES.md,WATCHDOG.md,AGENTS.TAU.md,AGENTS.OMP.md,AGENTS.KILO.md,AGENTS.KAPPA.md,AGENTS.MIMETITE.md]
+PASS L2-loaded-exist [G-target-loaded-files] all 11 loaded files exist
+PASS D1-loader-verification [G-verify-actually-loaded] AGENTS.md:389 "Loader verification"
+PASS D2-load-test-procedure [G-live-load-test] AGENTS.md:419 "Load test" (+fresh+judge)
+PASS D3-ledger-discipline [G-correct-flaws-correlated] AGENTS.md:198 "Ledger discipline" + CLOSED-VERIFIED
+PASS D4-soul-symlink-scope [G-correct-flaws-correlated] SOUL.md:16 scoped ban
+PASS D5-tau-verified-lines [G-correct-flaws-correlated] set/AGENTS.TAU.md:23 runtime.ts:74
+PASS D6-workspace-host [G-correct-flaws-correlated] WORKSPACE_AGENTS.md ssh-pc-count=0 rsh-line=5
+PASS D7-config-comment [G-verify-actually-loaded] config.yml loader-comment-line=250 whole--all-count=0
+PASS A1-agent-tools-clean [G-same-for-other-agent-files] agents=38 bad-tool-refs=0
+PASS A2-code-intel [G-same-for-other-agent-files] CODE-INTEL in 38/38 agents
+PASS A3-agent-load-test [G-live-load-test] LOAD-TEST in 38/38 agents
+PASS A4-skills-fluid [G-skills-fluid-directive] SKILLS-fluid in 38/38 agents
+PASS A5-chat-host-conditional [G-correct-flaws-correlated] host-conditional CHAT in 38/38 agents
+PASS S1-skills-exist [G-skills-fluid-directive] all 5 skills resolve
+PASS N1-nothing-lost [G-nothing-lost] 6/6 file markers + 38 agents preserved
+PASS R1-reaction-critical [G-live-load-test] AGENTS.md labels-line=17 CODE-INTEL-LSM in 38/38 agents
+=== CONFIDENCE ===
+BEFORE: 3/17 pass, 14 fail (D1-loader-verification, D2-load-test-procedure, D3-ledger-discipline, D4-soul-symlink-scope, D5-tau-verified-lines, D6-workspace-host, D7-config-comment, A1-agent-tools-clean, A2-code-intel, A3-agent-load-test, A4-skills-fluid, A5-chat-host-conditional, S1-skills-exist, R1-reaction-critical)
+AFTER:  17/17 pass, 0 fail (none)
+  goal G-target-loaded-files <- L1-loader-list: PASS
+  goal G-target-loaded-files <- L2-loaded-exist: PASS
+  goal G-verify-actually-loaded <- D1-loader-verification: PASS
+  goal G-live-load-test <- D2-load-test-procedure: PASS
+  goal G-correct-flaws-correlated <- D3-ledger-discipline: PASS
+  goal G-correct-flaws-correlated <- D4-soul-symlink-scope: PASS
+  goal G-correct-flaws-correlated <- D5-tau-verified-lines: PASS
+  goal G-correct-flaws-correlated <- D6-workspace-host: PASS
+  goal G-verify-actually-loaded <- D7-config-comment: PASS
+  goal G-same-for-other-agent-files <- A1-agent-tools-clean: PASS
+  goal G-same-for-other-agent-files <- A2-code-intel: PASS
+  goal G-live-load-test <- A3-agent-load-test: PASS
+  goal G-skills-fluid-directive <- A4-skills-fluid: PASS
+  goal G-correct-flaws-correlated <- A5-chat-host-conditional: PASS
+  goal G-skills-fluid-directive <- S1-skills-exist: PASS
+  goal G-nothing-lost <- N1-nothing-lost: PASS
+  goal G-live-load-test <- R1-reaction-critical: PASS
+RESULT: PASS (AFTER all-pass, BEFORE fails >=1 real goal)
