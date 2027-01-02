@@ -1,0 +1,125 @@
+.class public final synthetic Lba2;
+.super Ljava/lang/Object;
+.source "r8-map-id-d1322a8803d39df5721393eaf8467d6ea9a6c508fb3b1e44826263b157d4828d"
+
+# interfaces
+.implements Ljd5;
+
+
+# instance fields
+.field public final synthetic a:B
+
+.field public final synthetic b:Le47;
+
+.field public final synthetic c:Z
+
+
+# direct methods
+.method public synthetic constructor <init>(Le47;ZIB)V
+    .locals 0
+
+    .line 1
+    iput-byte p4, p0, Lba2;->a:B
+
+    .line 2
+    .line 3
+    iput-object p1, p0, Lba2;->b:Le47;
+
+    .line 4
+    .line 5
+    iput-boolean p2, p0, Lba2;->c:Z
+
+    .line 6
+    .line 7
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 8
+    .line 9
+    .line 10
+    return-void
+.end method
+
+
+# virtual methods
+.method public final q(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 4
+
+    .line 1
+    iget-byte v0, p0, Lba2;->a:B
+
+    .line 2
+    .line 3
+    sget-object v1, Ldbc;->a:Ldbc;
+
+    .line 4
+    .line 5
+    const/4 v2, 0x1
+
+    .line 6
+    iget-boolean v3, p0, Lba2;->c:Z
+
+    .line 7
+    .line 8
+    iget-object p0, p0, Lba2;->b:Le47;
+
+    .line 9
+    .line 10
+    check-cast p1, Ljg5;
+
+    .line 11
+    .line 12
+    check-cast p2, Ljava/lang/Integer;
+
+    .line 13
+    .line 14
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 15
+    .line 16
+    .line 17
+    packed-switch v0, :pswitch_data_0
+
+    .line 18
+    .line 19
+    .line 20
+    invoke-static {v2}, Lzt8;->y(I)I
+
+    .line 21
+    .line 22
+    .line 23
+    move-result p2
+
+    .line 24
+    invoke-static {p0, v3, p1, p2}, Loa2;->c(Le47;ZLjg5;I)V
+
+    .line 25
+    .line 26
+    .line 27
+    return-object v1
+
+    .line 28
+    :pswitch_0
+    invoke-static {v2}, Lzt8;->y(I)I
+
+    .line 29
+    .line 30
+    .line 31
+    move-result p2
+
+    .line 32
+    invoke-static {p0, v3, p1, p2}, Loa2;->c(Le47;ZLjg5;I)V
+
+    .line 33
+    .line 34
+    .line 35
+    return-object v1
+
+    .line 36
+    nop
+
+    .line 37
+    :pswitch_data_0
+    .packed-switch 0x0
+        :pswitch_0
+    .end packed-switch
+.end method

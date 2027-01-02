@@ -1,0 +1,72 @@
+.class final synthetic Lcom/tencent/liteav/base/system/k;
+.super Ljava/lang/Object;
+.source "r8-map-id-d1322a8803d39df5721393eaf8467d6ea9a6c508fb3b1e44826263b157d4828d"
+
+# interfaces
+.implements Ljava/util/concurrent/Callable;
+
+
+# static fields
+.field private static final a:Lcom/tencent/liteav/base/system/k;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    .line 1
+    new-instance v0, Lcom/tencent/liteav/base/system/k;
+
+    .line 2
+    .line 3
+    invoke-direct {v0}, Lcom/tencent/liteav/base/system/k;-><init>()V
+
+    .line 4
+    .line 5
+    .line 6
+    sput-object v0, Lcom/tencent/liteav/base/system/k;->a:Lcom/tencent/liteav/base/system/k;
+
+    .line 7
+    .line 8
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    return-void
+.end method
+
+.method public static a()Ljava/util/concurrent/Callable;
+    .locals 1
+
+    .line 1
+    sget-object v0, Lcom/tencent/liteav/base/system/k;->a:Lcom/tencent/liteav/base/system/k;
+
+    .line 2
+    .line 3
+    return-object v0
+.end method
+
+
+# virtual methods
+.method public final call()Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    invoke-static {}, Lcom/tencent/liteav/base/system/LiteavSystemInfo;->access$lambda$1()Ljava/util/List;
+
+    .line 2
+    .line 3
+    .line 4
+    move-result-object p0
+
+    .line 5
+    return-object p0
+.end method

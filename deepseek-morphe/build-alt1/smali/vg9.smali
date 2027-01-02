@@ -1,0 +1,319 @@
+.class public final Lvg9;
+.super Le29;
+.source "r8-map-id-d1322a8803d39df5721393eaf8467d6ea9a6c508fb3b1e44826263b157d4828d"
+
+
+# instance fields
+.field public final a:[Lxg9;
+
+
+# direct methods
+.method public constructor <init>(Le29;[Lxg9;)V
+    .locals 0
+
+    .line 1
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 2
+    .line 3
+    .line 4
+    iput-object p2, p0, Lvg9;->a:[Lxg9;
+
+    .line 5
+    .line 6
+    return-void
+.end method
+
+
+# virtual methods
+.method public final r(Ljava/lang/Class;Lvn6;)Le29;
+    .locals 3
+
+    .line 1
+    iget-object v0, p0, Lvg9;->a:[Lxg9;
+
+    .line 2
+    .line 3
+    array-length v1, v0
+
+    .line 4
+    const/16 v2, 0x8
+
+    .line 5
+    .line 6
+    if-ne v1, v2, :cond_0
+
+    .line 7
+    .line 8
+    return-object p0
+
+    .line 9
+    :cond_0
+    add-int/lit8 v2, v1, 0x1
+
+    .line 10
+    .line 11
+    invoke-static {v0, v2}, Ljava/util/Arrays;->copyOf([Ljava/lang/Object;I)[Ljava/lang/Object;
+
+    .line 12
+    .line 13
+    .line 14
+    move-result-object v0
+
+    .line 15
+    check-cast v0, [Lxg9;
+
+    .line 16
+    .line 17
+    new-instance v2, Lxg9;
+
+    .line 18
+    .line 19
+    invoke-direct {v2, p1, p2}, Lxg9;-><init>(Ljava/lang/Class;Lvn6;)V
+
+    .line 20
+    .line 21
+    .line 22
+    aput-object v2, v0, v1
+
+    .line 23
+    .line 24
+    new-instance p1, Lvg9;
+
+    .line 25
+    .line 26
+    invoke-direct {p1, p0, v0}, Lvg9;-><init>(Le29;[Lxg9;)V
+
+    .line 27
+    .line 28
+    .line 29
+    return-object p1
+.end method
+
+.method public final v(Ljava/lang/Class;)Lvn6;
+    .locals 2
+
+    .line 1
+    const/4 v0, 0x0
+
+    .line 2
+    iget-object p0, p0, Lvg9;->a:[Lxg9;
+
+    .line 3
+    .line 4
+    aget-object v0, p0, v0
+
+    .line 5
+    .line 6
+    iget-object v1, v0, Lxg9;->a:Ljava/lang/Class;
+
+    .line 7
+    .line 8
+    if-ne v1, p1, :cond_0
+
+    .line 9
+    .line 10
+    iget-object p0, v0, Lxg9;->b:Lvn6;
+
+    .line 11
+    .line 12
+    return-object p0
+
+    .line 13
+    :cond_0
+    const/4 v0, 0x1
+
+    .line 14
+    aget-object v0, p0, v0
+
+    .line 15
+    .line 16
+    iget-object v1, v0, Lxg9;->a:Ljava/lang/Class;
+
+    .line 17
+    .line 18
+    if-ne v1, p1, :cond_1
+
+    .line 19
+    .line 20
+    iget-object p0, v0, Lxg9;->b:Lvn6;
+
+    .line 21
+    .line 22
+    return-object p0
+
+    .line 23
+    :cond_1
+    const/4 v0, 0x2
+
+    .line 24
+    aget-object v0, p0, v0
+
+    .line 25
+    .line 26
+    iget-object v1, v0, Lxg9;->a:Ljava/lang/Class;
+
+    .line 27
+    .line 28
+    if-ne v1, p1, :cond_2
+
+    .line 29
+    .line 30
+    iget-object p0, v0, Lxg9;->b:Lvn6;
+
+    .line 31
+    .line 32
+    return-object p0
+
+    .line 33
+    :cond_2
+    array-length v0, p0
+
+    .line 34
+    packed-switch v0, :pswitch_data_0
+
+    .line 35
+    .line 36
+    .line 37
+    goto :goto_0
+
+    .line 38
+    :pswitch_0
+    const/4 v0, 0x7
+
+    .line 39
+    aget-object v0, p0, v0
+
+    .line 40
+    .line 41
+    iget-object v1, v0, Lxg9;->a:Ljava/lang/Class;
+
+    .line 42
+    .line 43
+    if-ne v1, p1, :cond_3
+
+    .line 44
+    .line 45
+    iget-object p0, v0, Lxg9;->b:Lvn6;
+
+    .line 46
+    .line 47
+    return-object p0
+
+    .line 48
+    :cond_3
+    :pswitch_1
+    const/4 v0, 0x6
+
+    .line 49
+    aget-object v0, p0, v0
+
+    .line 50
+    .line 51
+    iget-object v1, v0, Lxg9;->a:Ljava/lang/Class;
+
+    .line 52
+    .line 53
+    if-ne v1, p1, :cond_4
+
+    .line 54
+    .line 55
+    iget-object p0, v0, Lxg9;->b:Lvn6;
+
+    .line 56
+    .line 57
+    return-object p0
+
+    .line 58
+    :cond_4
+    :pswitch_2
+    const/4 v0, 0x5
+
+    .line 59
+    aget-object v0, p0, v0
+
+    .line 60
+    .line 61
+    iget-object v1, v0, Lxg9;->a:Ljava/lang/Class;
+
+    .line 62
+    .line 63
+    if-ne v1, p1, :cond_5
+
+    .line 64
+    .line 65
+    iget-object p0, v0, Lxg9;->b:Lvn6;
+
+    .line 66
+    .line 67
+    return-object p0
+
+    .line 68
+    :cond_5
+    :pswitch_3
+    const/4 v0, 0x4
+
+    .line 69
+    aget-object v0, p0, v0
+
+    .line 70
+    .line 71
+    iget-object v1, v0, Lxg9;->a:Ljava/lang/Class;
+
+    .line 72
+    .line 73
+    if-ne v1, p1, :cond_6
+
+    .line 74
+    .line 75
+    iget-object p0, v0, Lxg9;->b:Lvn6;
+
+    .line 76
+    .line 77
+    return-object p0
+
+    .line 78
+    :cond_6
+    :pswitch_4
+    const/4 v0, 0x3
+
+    .line 79
+    aget-object p0, p0, v0
+
+    .line 80
+    .line 81
+    iget-object v0, p0, Lxg9;->a:Ljava/lang/Class;
+
+    .line 82
+    .line 83
+    if-ne v0, p1, :cond_7
+
+    .line 84
+    .line 85
+    iget-object p0, p0, Lxg9;->b:Lvn6;
+
+    .line 86
+    .line 87
+    return-object p0
+
+    .line 88
+    :cond_7
+    :goto_0
+    const/4 p0, 0x0
+
+    .line 89
+    return-object p0
+
+    .line 90
+    nop
+
+    .line 91
+    :pswitch_data_0
+    .packed-switch 0x4
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method

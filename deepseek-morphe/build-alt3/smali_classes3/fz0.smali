@@ -1,0 +1,196 @@
+.class public final Lfz0;
+.super Lje9;
+.source "r8-map-id-d1322a8803d39df5721393eaf8467d6ea9a6c508fb3b1e44826263b157d4828d"
+
+
+# static fields
+.field public static final c:Lfz0;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    .line 1
+    new-instance v0, Lfz0;
+
+    .line 2
+    .line 3
+    sget-object v1, Lz01;->a:Lz01;
+
+    .line 4
+    .line 5
+    invoke-direct {v0, v1}, Lje9;-><init>(Lvt6;)V
+
+    .line 6
+    .line 7
+    .line 8
+    sput-object v0, Lfz0;->c:Lfz0;
+
+    .line 9
+    .line 10
+    return-void
+.end method
+
+
+# virtual methods
+.method public final i(Ljava/lang/Object;)I
+    .locals 0
+
+    .line 1
+    check-cast p1, [B
+
+    .line 2
+    .line 3
+    array-length p0, p1
+
+    .line 4
+    return p0
+.end method
+
+.method public final k(Lxd3;ILjava/lang/Object;)V
+    .locals 1
+
+    .line 1
+    check-cast p3, Laz0;
+
+    .line 2
+    .line 3
+    iget-object p0, p0, Lje9;->b:Lie9;
+
+    .line 4
+    .line 5
+    invoke-interface {p1, p0, p2}, Lxd3;->l(Lie9;I)B
+
+    .line 6
+    .line 7
+    .line 8
+    move-result p0
+
+    .line 9
+    invoke-virtual {p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    .line 10
+    .line 11
+    .line 12
+    invoke-static {p3}, Lhe9;->c(Lhe9;)V
+
+    .line 13
+    .line 14
+    .line 15
+    iget-object p1, p3, Laz0;->a:[B
+
+    .line 16
+    .line 17
+    iget p2, p3, Laz0;->b:I
+
+    .line 18
+    .line 19
+    add-int/lit8 v0, p2, 0x1
+
+    .line 20
+    .line 21
+    iput v0, p3, Laz0;->b:I
+
+    .line 22
+    .line 23
+    aput-byte p0, p1, p2
+
+    .line 24
+    .line 25
+    return-void
+.end method
+
+.method public final l(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    check-cast p1, [B
+
+    .line 2
+    .line 3
+    new-instance p0, Laz0;
+
+    .line 4
+    .line 5
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    .line 6
+    .line 7
+    .line 8
+    iput-object p1, p0, Laz0;->a:[B
+
+    .line 9
+    .line 10
+    array-length p1, p1
+
+    .line 11
+    iput p1, p0, Laz0;->b:I
+
+    .line 12
+    .line 13
+    const/16 p1, 0xa
+
+    .line 14
+    .line 15
+    invoke-virtual {p0, p1}, Laz0;->b(I)V
+
+    .line 16
+    .line 17
+    .line 18
+    return-object p0
+.end method
+
+.method public final o()Ljava/lang/Object;
+    .locals 0
+
+    .line 1
+    const/4 p0, 0x0
+
+    .line 2
+    new-array p0, p0, [B
+
+    .line 3
+    .line 4
+    return-object p0
+.end method
+
+.method public final p(Lyd3;Ljava/lang/Object;I)V
+    .locals 3
+
+    .line 1
+    check-cast p2, [B
+
+    .line 2
+    .line 3
+    const/4 v0, 0x0
+
+    .line 4
+    :goto_0
+    if-ge v0, p3, :cond_0
+
+    .line 5
+    .line 6
+    iget-object v1, p0, Lje9;->b:Lie9;
+
+    .line 7
+    .line 8
+    aget-byte v2, p2, v0
+
+    .line 9
+    .line 10
+    invoke-interface {p1, v1, v0, v2}, Lyd3;->r(Lie9;IB)V
+
+    .line 11
+    .line 12
+    .line 13
+    add-int/lit8 v0, v0, 0x1
+
+    .line 14
+    .line 15
+    goto :goto_0
+
+    .line 16
+    :cond_0
+    return-void
+.end method
